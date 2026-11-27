@@ -10,8 +10,8 @@ network requests, and stores nothing, so the same seed renders the same cloth
 in any browser, at any canvas size.
 
 - **Live demo (GitHub Pages):** https://parksiihu7.github.io/salt-loom/
-- **Live demo (ABX FS, on-chain):** see the deployment record in the bounty
-  submission; the gateway URL is `https://8453-<base32 root>.<content domain>/index.html`
+- **Live demo (ABX FS, Base mainnet):** https://fs.abx.io/g/p/8453/0x91fb3003e63773e60b1bfc22f634dd43194adbca/0/latest/
+- **Token page:** https://fs.abx.io/projects/8453/0x91fb3003e63773e60b1bfc22f634dd43194adbca/0
 - **Source:** https://github.com/parksiihu7/salt-loom
 
 ## Behaviour
@@ -59,6 +59,21 @@ abxfs upload ./ --chain base --name salt-loom --embedded           # mainnet
 `--embedded` uses the ABX sponsored creator wallet, so no personal gas is
 needed. Reads need nothing: once published, the root CID resolves over the
 gateway without a wallet.
+
+## Deployment record
+
+Published with ABX FS (CLI 0.5.0), paid entirely by ABX gas sponsorship.
+
+| | Mainnet | Rehearsal |
+| --- | --- | --- |
+| Network | Base (8453) | Base Sepolia (84532) |
+| Org | `0x91fB3003E63773e60b1BFC22F634dD43194AdbCa` | `0x901a3f38752911514CEA44B6cFCaE01bEeA2f4E3` |
+| Project | #0 (`salt-loom`) | #0 (`salt-loom`) |
+| Root CID | `0xcdce3e14050afc880dd733e8187afcc93fd2be99c54cc1989cbd4f20f2b798ce` | same bytes, same root |
+| Publish tx | see the bounty submission | `0x3a0de0e19125197929174a32d292f293dbadef642b834d3bd4006765c8263e1a` |
+
+The three files deployed are exactly `index.html`, `style.css` and `app.js` in
+this repository; no build step changes them.
 
 ## Assets and licences
 
