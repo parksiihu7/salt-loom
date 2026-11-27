@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salt Loom — a deterministic weft</title>
+<meta name="description" content="Salt Loom weaves a single deterministic cloth from a seed word. Same seed, same cloth, everywhere." />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header>
+  <h1>Salt Loom</h1>
+  <p class="lede">A deterministic cloth. One seed word in, the same weave out — on any machine, forever.</p>
+</header>
+
+<main>
+  <div class="loom-frame">
+    <canvas id="loom" aria-label="Generative woven cloth drawn from the current seed"></canvas>
+    <div id="hint" class="hint">click the cloth to re-weave it</div>
+  </div>
+
+  <form id="controls" autocomplete="off">
+    <label for="seed">Seed</label>
+    <input id="seed" name="seed" type="text" value="salt-loom" maxlength="48" spellcheck="false" />
+    <button type="submit">Weave</button>
+    <button type="button" id="save">Save PNG</button>
+    <button type="button" id="randomize">Random seed</button>
+  </form>
+
+  <dl class="readout">
+    <div><dt>seed</dt><dd id="out-seed">salt-loom</dd></div>
+    <div><dt>weave hash</dt><dd id="out-hash">—</dd></div>
+    <div><dt>warp / weft</dt><dd id="out-counts">—</dd></div>
+  </dl>
+</main>
+
+<footer>
+  <p>
+    Salt Loom is a single-page piece with no dependencies and no network calls.
+    The copy you are reading can be served from an immutable root CID on
+    <a href="https://fs.abx.io" rel="noopener">ABX FS</a>.
+  </p>
+  <p id="deployment" class="deployment">Deployment: see README</p>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
